@@ -60,7 +60,7 @@ export default function Invoices() {
         title="Invoices"
         description="Create, track, and manage every invoice."
         actions={
-          <Button variant="accent" onClick={() => nav("/invoices/new")}>
+          <Button variant="highlight" onClick={() => nav("/invoices/new")}>
             <Plus size={16} /> Create Invoice
           </Button>
         }
@@ -109,7 +109,7 @@ export default function Invoices() {
               : "Create your first invoice to get started."
           }
           action={
-            <Button variant="accent" onClick={() => nav("/invoices/new")}>
+            <Button variant="highlight" onClick={() => nav("/invoices/new")}>
               <Plus size={16} /> Create Invoice
             </Button>
           }

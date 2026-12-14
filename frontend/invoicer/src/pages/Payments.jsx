@@ -31,7 +31,7 @@ export default function Payments() {
         title="Payments"
         description="A ledger of every payment received against your invoices."
         actions={
-          <Button variant="accent" onClick={() => setModalOpen(true)}>
+          <Button variant="highlight" onClick={() => setModalOpen(true)}>
             <Plus size={16} /> Record Payment
           </Button>
         }
@@ -49,7 +49,7 @@ export default function Payments() {
           icon={Wallet}
           title="No payments recorded"
           description="Record a payment against an invoice to build your ledger."
-          action={<Button variant="accent" onClick={() => setModalOpen(true)}><Plus size={16} /> Record Payment</Button>}
+          action={<Button variant="highlight" onClick={() => setModalOpen(true)}><Plus size={16} /> Record Payment</Button>}
         />
       ) : (
         <Card padding="none" className="overflow-hidden">

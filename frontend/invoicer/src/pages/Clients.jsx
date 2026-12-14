@@ -33,7 +33,7 @@ export default function Clients() {
         title="Clients"
         description="Everyone you bill, with their totals at a glance."
         actions={
-          <Button variant="accent" onClick={() => setModalOpen(true)}>
+          <Button variant="highlight" onClick={() => setModalOpen(true)}>
             <Plus size={16} /> Add Client
           </Button>
         }
@@ -63,7 +63,7 @@ export default function Clients() {
           description={search ? "Try a different search." : "Add your first client to start invoicing them."}
           action={
             !search && (
-              <Button variant="accent" onClick={() => setModalOpen(true)}>
+              <Button variant="highlight" onClick={() => setModalOpen(true)}>
                 <Plus size={16} /> Add Client
               </Button>
             )

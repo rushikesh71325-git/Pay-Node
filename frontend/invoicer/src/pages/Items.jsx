@@ -27,7 +27,7 @@ export default function Items() {
         title="Items & Services"
         description="Reusable products and services you can drop into any invoice."
         actions={
-          <Button variant="accent" onClick={() => setModal({})}>
+          <Button variant="highlight" onClick={() => setModal({})}>
             <Plus size={16} /> Add Item
           </Button>
         }
@@ -45,7 +45,7 @@ export default function Items() {
           title="No items yet"
           description="Save your common services and their rates to speed up invoicing."
           action={
-            <Button variant="accent" onClick={() => setModal({})}>
+            <Button variant="highlight" onClick={() => setModal({})}>
               <Plus size={16} /> Add Item
             </Button>
           }

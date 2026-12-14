@@ -17,10 +17,12 @@ Font.register({
   ],
 });
 
-const TEAL = "#0d9488";
-const DARK = "#0c1a17";
-const MUTED = "#5c7570";
-const LINE = "#e2ece9";
+const TEAL = "#0D9488";
+const DARK = "#0C0D0B";
+const MUTED = "#6A6D65";
+const LINE = "#E9E9E5";
+const MINT = "#D3F4EC";
+const BLUE = "#2D48D2";
 
 const styles = StyleSheet.create({
   page: {
@@ -40,7 +42,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     paddingHorizontal: 8,
     borderRadius: 10,
-    backgroundColor: "#d3f4ec",
+    backgroundColor: MINT,
     color: TEAL,
     fontSize: 9,
     fontFamily: "NotoSans",
@@ -78,7 +80,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: DARK,
   },
-  grand: { fontSize: 14, fontFamily: "NotoSans", fontWeight: "bold", color: TEAL },
+  grand: { fontSize: 14, fontFamily: "NotoSans", fontWeight: "bold", color: BLUE },
   notes: { marginTop: 30, paddingTop: 12, borderTopWidth: 1, borderTopColor: LINE },
   footer: { marginTop: 30, textAlign: "center", color: MUTED, fontSize: 8 },
 });

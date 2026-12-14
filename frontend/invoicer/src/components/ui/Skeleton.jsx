@@ -4,7 +4,7 @@ export function Skeleton({ className, ...props }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-full bg-[var(--surface-2)]",
+        "animate-pulse rounded-full bg-[var(--surface-3)]",
         className
       )}
       {...props}

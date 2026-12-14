@@ -12,7 +12,7 @@ const VARIANTS = {
   },
   error: {
     icon: AlertCircle,
-    iconClass: "text-[var(--danger)] bg-[#F8E3E0]",
+    iconClass: "text-[var(--danger)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)]",
   },
   info: {
     icon: Info,

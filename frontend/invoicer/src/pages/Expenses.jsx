@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Plus,
-  Receipt,
+  ReceiptIndianRupee as Receipt,
   ScanLine,
   Trash2,
   Pencil,
@@ -82,7 +82,7 @@ export default function Expenses() {
               {scanning ? <Loader2 size={15} className="animate-spin" /> : <ScanLine size={15} />}
               Scan receipt
             </Button>
-            <Button variant="accent" onClick={() => setModal({})}>
+            <Button variant="highlight" onClick={() => setModal({})}>
               <Plus size={16} /> Add Expense
             </Button>
           </div>
@@ -127,7 +127,7 @@ export default function Expenses() {
           title={category !== "all" ? "No expenses in this category" : "No expenses yet"}
           description="Scan a receipt or add one manually to start tracking costs."
           action={
-            <Button variant="accent" onClick={() => setModal({})}>
+            <Button variant="highlight" onClick={() => setModal({})}>
               <Plus size={16} /> Add Expense
             </Button>
           }
@@ -232,7 +232,10 @@ function ExpenseModal({ open, expense, onClose }) {
               </div>
             )}
             {expense?.warning && (
-              <div className="mb-4 text-xs font-medium text-amber-800 bg-amber-100 border border-amber-200 rounded-xl px-3 py-2">
+              <div
+                className="mb-4 text-xs font-medium text-[var(--warning)] border border-[var(--warning)]/30 rounded-xl px-3 py-2"
+                style={{ background: "color-mix(in srgb, var(--warning) 14%, transparent)" }}
+              >
                 {expense.warning}
               </div>
             )}

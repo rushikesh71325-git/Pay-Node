@@ -22,7 +22,7 @@ import {
   Phone,
   MapPin,
   Building2,
-  Receipt,
+  ReceiptIndianRupee as Receipt,
   TrendingUp,
   Clock,
 } from "lucide-react";
@@ -131,7 +131,7 @@ export default function ClientDetail() {
         </div>
         <div className="flex items-center gap-2">
           <Button
-            variant="accent"
+            variant="highlight"
             onClick={() => nav(`/invoices/new?client=${id}`)}
           >
             <Plus size={15} /> New Invoice

@@ -41,7 +41,7 @@ export function StatCard({
   accent = false,
 }) {
   const positive = delta == null ? null : delta >= 0;
-  const color = accent ? "#FFFFFF" : "var(--accent)";
+  const color = "var(--accent)";
   const ChartCmp = chart === "bars" ? MiniBars : MiniLine;
   const displayValue = value == null || value === "" ? "—" : value;
   const hasData = Array.isArray(data) && data.length > 0;

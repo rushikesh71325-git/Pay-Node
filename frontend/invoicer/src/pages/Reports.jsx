@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import {
   Wallet,
-  Receipt,
+  ReceiptIndianRupee as Receipt,
   TrendingUp,
   Clock,
   Download,
@@ -112,7 +112,7 @@ export default function Reports() {
             </CardHeader>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={monthly} margin={{ top: 8, right: 4, bottom: 0, left: -8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-3)" vertical={false} />
                 <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 12 }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 12 }} tickFormatter={formatCompactMoney} />
                 <Tooltip cursor={{ fill: "var(--surface-2)" }} contentStyle={tooltipStyle} formatter={(v, n) => [formatMoney(v), n]} />
@@ -170,7 +170,7 @@ export default function Reports() {
           {agingHasData ? (
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={aging} margin={{ top: 8, right: 4, bottom: 0, left: -8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-3)" vertical={false} />
                 <XAxis dataKey="bucket" axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 11 }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 12 }} tickFormatter={formatCompactMoney} />
                 <Tooltip cursor={{ fill: "var(--surface-2)" }} contentStyle={tooltipStyle} formatter={(v) => [formatMoney(v), "Amount"]} />

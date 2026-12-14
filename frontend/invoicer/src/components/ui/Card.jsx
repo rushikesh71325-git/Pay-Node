@@ -9,7 +9,9 @@ const cardVariants = cva(
       variant: {
         default: "hover:shadow-hover",
         accent:
-          "bg-[var(--accent-hero)] text-white border-transparent bg-[image:linear-gradient(135deg,var(--accent-hero-2)_0%,var(--accent-hero)_55%,var(--accent-hero)_100%)]",
+          "bg-[var(--accent-hero)] text-[#F9F8F5] border-transparent bg-[image:radial-gradient(circle_at_100%_0%,rgba(13,148,136,0.28),transparent_60%)]",
+        hero:
+          "bg-[var(--accent-hero)] text-[#F9F8F5] border-transparent bg-[image:radial-gradient(circle_at_100%_0%,rgba(13,148,136,0.28),transparent_60%)]",
         flat: "",
       },
       radius: {

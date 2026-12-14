@@ -14,9 +14,9 @@ const AILogo = () => {
       >
         <defs>
           <linearGradient id="inv-doc" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" />
-            <stop offset="55%" stopColor="#14b8a6" />
-            <stop offset="100%" stopColor="#0f766e" />
+            <stop offset="0%" stopColor="#2DD4BF" />
+            <stop offset="55%" stopColor="#0D9488" />
+            <stop offset="100%" stopColor="#0F766E" />
           </linearGradient>
         </defs>
 
@@ -42,7 +42,7 @@ const AILogo = () => {
           fontSize="5.6"
           fontWeight="800"
           fontFamily="Geist, Inter, sans-serif"
-          fill="#0f766e"
+          fill="#0F766E"
         >
           ₹
         </text>

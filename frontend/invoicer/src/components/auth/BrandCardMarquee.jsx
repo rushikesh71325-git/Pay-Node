@@ -103,14 +103,17 @@ function MarqueeRow({ cards, duration, reverse }) {
   );
 }
 
-const TEAL = "#0d9488";
-const TEAL_DARK = "#0f766e";
+const TEAL = "#0D9488";
+const TEAL_DARK = "#0F766E";
 const TEAL_SOFT = "#D3F4EC";
+const INK = "#0C0D0B";
+const MUTED = "#6A6D65";
+const LINE = "#E9E9E5";
 
 function PreviewCard({ children, width = 300 }) {
   return (
     <div
-      className="bg-white rounded-3xl p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]"
+      className="bg-[#FFFFFF] rounded-3xl p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]"
       style={{ width }}
     >
       {children}
@@ -120,7 +123,7 @@ function PreviewCard({ children, width = 300 }) {
 
 function Label({ children }) {
   return (
-    <div className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">
+    <div className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: MUTED }}>
       {children}
     </div>
   );
@@ -128,9 +131,9 @@ function Label({ children }) {
 
 function Footer({ subtitle }) {
   return (
-    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
+    <div className="mt-4 pt-3 border-t flex items-center gap-2" style={{ borderColor: LINE }}>
       <span className="h-4 w-4 rounded-md" style={{ background: `linear-gradient(135deg,${TEAL},${TEAL_DARK})` }} />
-      <span className="text-[11px] font-medium text-gray-700">{subtitle || "PayNode"}</span>
+      <span className="text-[11px] font-medium" style={{ color: INK }}>{subtitle || "PayNode"}</span>
     </div>
   );
 }
@@ -140,8 +143,8 @@ function Pill({ children, tone = "teal" }) {
     tone === "teal"
       ? { background: TEAL_SOFT, color: TEAL_DARK }
       : tone === "amber"
-      ? { background: "#FBF1E2", color: "#B45309" }
-      : { background: "#FDE7EA", color: "#BE123C" };
+      ? { background: "rgba(217,119,6,0.12)", color: "#D97706" }
+      : { background: "rgba(225,29,72,0.12)", color: "#E11D48" };
   return (
     <div
       className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold"
@@ -161,7 +164,7 @@ function RevenueCard() {
           <Label>Total Revenue</Label>
           <div className="flex items-baseline gap-1 mt-1.5">
             <span
-              className="text-[38px] font-semibold leading-none text-gray-900"
+              className="text-[38px] font-semibold leading-none text-[#0C0D0B]"
               style={{ fontFamily: '"Geist","Inter",sans-serif', fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
             >
               ₹18.4L
@@ -193,20 +196,20 @@ function InvoiceCard() {
       <div className="flex items-start justify-between mb-3">
         <div>
           <Label>Invoice</Label>
-          <div className="text-[15px] font-semibold text-gray-900 mt-1 tabular">INV-0012</div>
+          <div className="text-[15px] font-semibold text-[#0C0D0B] mt-1 tabular">INV-0012</div>
         </div>
         <Pill>Sent</Pill>
       </div>
       <div className="space-y-1.5">
         {[["Design sprint", "₹1,50,000"], ["Development · 40h", "₹80,000"]].map(([d, a]) => (
           <div key={d} className="flex items-center justify-between text-[12.5px]">
-            <span className="text-gray-500">{d}</span>
-            <span className="text-gray-900 font-medium tabular">{a}</span>
+            <span className="text-[#6A6D65]">{d}</span>
+            <span className="text-[#0C0D0B] font-medium tabular">{a}</span>
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">
-        <span className="text-[11px] uppercase tracking-wide text-gray-400 font-semibold">Total</span>
+      <div className="flex items-center justify-between mt-3 pt-2 border-t border-[#E9E9E5]">
+        <span className="text-[11px] uppercase tracking-wide text-[#6A6D65] font-semibold">Total</span>
         <span className="text-[16px] font-semibold tabular" style={{ color: TEAL_DARK }}>₹2,30,000</span>
       </div>
       <Footer subtitle="Navrang Retail" />
@@ -233,10 +236,10 @@ function OverdueCard() {
         {rows.map((r) => (
           <div key={r.c} className="flex items-center gap-3">
             <div className="flex-1 min-w-0">
-              <div className="text-[13px] font-medium text-gray-900 truncate">{r.c}</div>
-              <div className="text-[10px] text-gray-400">{r.d} overdue</div>
+              <div className="text-[13px] font-medium text-[#0C0D0B] truncate">{r.c}</div>
+              <div className="text-[10px] text-[#6A6D65]">{r.d} overdue</div>
             </div>
-            <span className="text-[13px] font-semibold text-gray-900 tabular">{r.a}</span>
+            <span className="text-[13px] font-semibold text-[#0C0D0B] tabular">{r.a}</span>
           </div>
         ))}
       </div>
@@ -259,10 +262,10 @@ function ReceiptCard() {
         <div className="text-[9px] uppercase tracking-wide font-semibold mb-1" style={{ color: TEAL_DARK }}>
           Extracted
         </div>
-        <div className="text-[13px] font-medium text-gray-900">Adobe</div>
-        <div className="flex items-center justify-between text-[12px] text-gray-600 mt-1">
+        <div className="text-[13px] font-medium text-[#0C0D0B]">Adobe</div>
+        <div className="flex items-center justify-between text-[12px] text-[#6A6D65] mt-1">
           <span>Creative Cloud · ×1</span>
-          <span className="tabular font-semibold text-gray-900">₹4,230</span>
+          <span className="tabular font-semibold text-[#0C0D0B]">₹4,230</span>
         </div>
       </div>
       <Footer subtitle="Image → invoice" />
@@ -280,12 +283,12 @@ function ReminderCard() {
           <Sparkles size={10} strokeWidth={2.5} /> Drafted
         </Pill>
       </div>
-      <div className="rounded-2xl bg-gray-50 border border-gray-100 p-3">
+      <div className="rounded-2xl bg-[#F9F8F5] border border-[#E9E9E5] p-3">
         <div className="flex items-center gap-2 mb-1.5">
           <BellRing size={12} style={{ color: TEAL_DARK }} />
-          <span className="text-[12px] font-semibold text-gray-900">Friendly nudge</span>
+          <span className="text-[12px] font-semibold text-[#0C0D0B]">Friendly nudge</span>
         </div>
-        <p className="text-[12px] text-gray-500 leading-snug">
+        <p className="text-[12px] text-[#6A6D65] leading-snug">
           "Hi Navrang — just a gentle reminder that invoice INV-0006 for ₹1,20,000 was due last week…"
         </p>
       </div>
@@ -305,7 +308,7 @@ function PaidCard() {
         </Pill>
       </div>
       <div
-        className="text-[34px] font-semibold leading-none text-gray-900"
+        className="text-[34px] font-semibold leading-none text-[#0C0D0B]"
         style={{ fontFamily: '"Geist","Inter",sans-serif', fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
       >
         ₹2,85,000
@@ -315,7 +318,7 @@ function PaidCard() {
           <span
             key={i}
             className="h-2 flex-1 rounded-full"
-            style={{ background: i < 6 ? TEAL : "#E5E7EB" }}
+            style={{ background: i < 6 ? TEAL : LINE }}
           />
         ))}
       </div>

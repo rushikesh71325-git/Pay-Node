@@ -37,11 +37,11 @@ import { aiApi } from "@/api/ai";
 import { formatMoney, formatCompactMoney, formatDate } from "@/lib/utils";
 
 // Logo palette
-const T1 = "#2dd4bf"; // teal-400
-const T2 = "#14b8a6"; // teal-500
-const T3 = "#0f766e"; // teal-700
+const T1 = "#2DD4BF";
+const T2 = "#0D9488";
+const T3 = "#0F766E";
 
-const STATUS_COLORS = { draft: "#94a3b8", sent: "#5eead4", overdue: "var(--danger)", paid: T2 };
+const STATUS_COLORS = { draft: "#B9BAB2", sent: "#2D48D2", overdue: "var(--danger)", paid: "#0D9488" };
 
 const tooltipStyle = {
   background: "var(--surface)",
@@ -71,7 +71,7 @@ export default function Dashboard() {
         title="Welcome — let's get you paid"
         description="Create your first invoice to start tracking revenue, outstanding balances, and overdue payments."
         action={
-          <Button variant="accent" size="lg" onClick={() => nav("/invoices/new")}>
+          <Button variant="highlight" size="lg" onClick={() => nav("/invoices/new")}>
             <Plus size={16} /> Create your first invoice
           </Button>
         }
@@ -92,7 +92,7 @@ export default function Dashboard() {
             {stats.invoiceCount} invoices · {stats.clientCount} clients
           </p>
         </div>
-        <Button variant="accent" onClick={() => nav("/invoices/new")}>
+        <Button variant="highlight" onClick={() => nav("/invoices/new")}>
           <Plus size={16} /> Create Invoice
         </Button>
       </div>
@@ -206,7 +206,7 @@ function RevenueChart({ series }) {
                 <stop offset="100%" stopColor={T3} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-3)" vertical={false} />
             <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 12 }} />
             <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 12 }} tickFormatter={formatCompactMoney} />
             <Tooltip contentStyle={tooltipStyle} formatter={(v) => [formatMoney(v), "Revenue"]} />
@@ -241,7 +241,7 @@ function HalfGauge({ value }) {
           <stop offset="100%" stopColor={T3} />
         </linearGradient>
       </defs>
-      <path d={d} fill="none" stroke="var(--surface-2)" strokeWidth="9" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="var(--surface-3)" strokeWidth="9" strokeLinecap="round" />
       <path
         d={d}
         fill="none"
@@ -310,10 +310,10 @@ function StatusDonutCard({ reports, total }) {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <defs>
-                  <linearGradient id="gPaid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor={T1} /><stop offset="100%" stopColor={T3} /></linearGradient>
-                  <linearGradient id="gSent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#99f6e4" /><stop offset="100%" stopColor="#2dd4bf" /></linearGradient>
-                  <linearGradient id="gOverdue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#fb7185" /><stop offset="100%" stopColor="#e11d48" /></linearGradient>
-                  <linearGradient id="gDraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#cbd5e1" /><stop offset="100%" stopColor="#94a3b8" /></linearGradient>
+                  <linearGradient id="gPaid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#0D9488" /><stop offset="100%" stopColor="#0F766E" /></linearGradient>
+                  <linearGradient id="gSent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#7C90F7" /><stop offset="100%" stopColor="#2D48D2" /></linearGradient>
+                  <linearGradient id="gOverdue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FB7185" /><stop offset="100%" stopColor="#E11D48" /></linearGradient>
+                  <linearGradient id="gDraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#E9E9E5" /><stop offset="100%" stopColor="#B9BAB2" /></linearGradient>
                 </defs>
                 <Pie data={data} dataKey="value" innerRadius={54} outerRadius={80} paddingAngle={2} stroke="none">
                   {data.map((s) => <Cell key={s.key} fill={`url(#g${s.name})`} />)}
@@ -363,10 +363,10 @@ function AgingCard({ reports }) {
             <BarChart data={aging} margin={{ top: 8, right: 4, bottom: 0, left: -14 }}>
               <defs>
                 <linearGradient id="gCurrent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={T1} /><stop offset="100%" stopColor={T3} /></linearGradient>
-                <linearGradient id="gWarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fcd34d" /><stop offset="100%" stopColor="#d97706" /></linearGradient>
-                <linearGradient id="gDanger" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fb7185" /><stop offset="100%" stopColor="#e11d48" /></linearGradient>
+                <linearGradient id="gWarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FBBF24" /><stop offset="100%" stopColor="#D97706" /></linearGradient>
+                <linearGradient id="gDanger" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#FB7185" /><stop offset="100%" stopColor="#E11D48" /></linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-3)" vertical={false} />
               <XAxis dataKey="bucket" axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 10 }} />
               <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--ink-muted)", fontSize: 11 }} tickFormatter={formatCompactMoney} />
               <Tooltip cursor={{ fill: "var(--surface-2)" }} contentStyle={tooltipStyle} formatter={(v) => [formatMoney(v), "Amount"]} />

@@ -186,7 +186,7 @@ export default function InvoiceEditor() {
           <Button variant="outline" onClick={() => onSave("draft")} disabled={saving}>
             Save draft
           </Button>
-          <Button variant="accent" onClick={() => onSave()} disabled={saving}>
+          <Button variant="highlight" onClick={() => onSave()} disabled={saving}>
             {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
             Save
           </Button>

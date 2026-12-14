@@ -6,7 +6,7 @@ export const Input = forwardRef(({ className, type = "text", ...props }, ref) =>
     ref={ref}
     type={type}
     className={cn(
-      "h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition-colors focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/15 disabled:opacity-50",
+      "h-10 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition-colors focus:border-[var(--highlight)] focus:ring-2 focus:ring-[var(--highlight)]/15 disabled:opacity-50",
       className
     )}
     {...props}
@@ -18,7 +18,7 @@ export const SearchInput = forwardRef(
   ({ className, leftIcon, rightSlot, ...props }, ref) => (
     <div
       className={cn(
-        "group flex items-center gap-3 h-11 rounded-full bg-[var(--surface)] border border-[var(--border)] pl-5 pr-1.5 shadow-card transition-shadow hover:shadow-hover focus-within:ring-2 focus-within:ring-[var(--accent)]/20",
+        "group flex items-center gap-3 h-11 rounded-full bg-[var(--surface)] border border-[var(--border)] pl-5 pr-1.5 shadow-card transition-shadow hover:shadow-hover focus-within:border-[var(--highlight)] focus-within:ring-2 focus-within:ring-[var(--highlight)]/20",
         className
       )}
     >

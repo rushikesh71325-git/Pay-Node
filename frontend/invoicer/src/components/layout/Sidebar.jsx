@@ -3,7 +3,7 @@ import {
   LayoutGrid,
   FileText,
   Users,
-  Receipt,
+  ReceiptIndianRupee as Receipt,
   Wallet,
   Package,
   BarChart3,
@@ -43,7 +43,7 @@ function NavItem({ to, icon: Icon, label }) {
           className={cn(
             ROW_BASE,
             isActive
-              ? "bg-[var(--ink)] text-[var(--bg)] shadow-card"
+              ? "bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-card"
               : "text-[var(--ink-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
           )}
         >
@@ -63,7 +63,7 @@ function ActionRow({ icon: Icon, label, onClick, to }) {
       className={cn(
         ROW_BASE,
         isActive
-          ? "bg-[var(--ink)] text-[var(--bg)] shadow-card"
+          ? "bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-card"
           : "text-[var(--ink-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
       )}
     >

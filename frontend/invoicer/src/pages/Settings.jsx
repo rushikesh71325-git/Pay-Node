@@ -161,7 +161,7 @@ function CompanySection() {
       </Card>
 
       <div className="flex justify-end">
-        <Button type="submit" variant="accent" disabled={saving}>
+        <Button type="submit" variant="highlight" disabled={saving}>
           {saving && <Loader2 size={14} className="animate-spin" />}
           Save company settings
         </Button>

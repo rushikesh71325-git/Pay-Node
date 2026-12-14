@@ -33,14 +33,14 @@ export function TabsTrigger({ value, children, className }) {
       onClick={() => ctx.onValueChange(value)}
       className={cn(
         "relative px-3.5 h-8 text-xs font-medium rounded-full transition-colors",
-        active ? "text-[var(--bg)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]",
+        active ? "text-white" : "text-[var(--ink-muted)] hover:text-[var(--ink)]",
         className
       )}
     >
       {active && (
         <motion.span
           layoutId="tab-active"
-          className="absolute inset-0 rounded-full bg-[var(--ink)]"
+          className="absolute inset-0 rounded-full bg-[var(--accent-strong)]"
           transition={{ type: "spring", duration: 0.4, bounce: 0.18 }}
         />
       )}
