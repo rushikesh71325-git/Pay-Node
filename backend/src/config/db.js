@@ -1,8 +1,6 @@
-const { Pool, types } = require("pg");
+const { Pool } = require("pg");
 const env = require("./env");
 const { SCHEMA_SQL } = require("./schema");
-
-types.setTypeParser(types.builtins.DATE, (value) => value);
 
 const pool = new Pool({
   connectionString: env.databaseUrl,
